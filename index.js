@@ -37,10 +37,11 @@ mongoose
         throw err;
       }
     }
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-    });
   })
   .catch((err) => {
     console.error("DB 연결 실패:", err);
   });
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
