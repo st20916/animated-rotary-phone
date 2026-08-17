@@ -8,6 +8,7 @@ const todoRouter = require("./routes/todo");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const MONGODB_URI = process.env.MONGODB_URI || 'http://localhost:5000/todo';
 
 app.use(
   cors({
@@ -27,7 +28,7 @@ app.get("/", (req, res) => {
 app.use("/todos", todoRouter);
 
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect(MONGODB_URI)
   .then(async () => {
     console.log("연결 성공");
     try {
