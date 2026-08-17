@@ -28,7 +28,10 @@ app.get("/", (req, res) => {
 app.use("/todos", todoRouter);
 
 mongoose
-  .connect(MONGODB_URI)
+  .connect(MONGODB_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  })
   .then(async () => {
     console.log("연결 성공");
     try {
