@@ -10,9 +10,20 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'http://localhost:5000/todo';
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://jj-vibe-todo.vercel.app",
+];
+
 app.use(
   cors({
-    origin: true,
+    origin(origin, callback) {
+      // 서버-서버 요청이나 origin이 없는 경우 허용
+      if (!origin || allowedOrigins.includes(origin) || process.env.CORS_ORIGIN === "*") {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked: ${origin}`));
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -33,7 +44,7 @@ mongoose
     useUnifiedTopology: true,
   })
   .then(async () => {
-    console.log("연결 성공");
+    console.log("Mongo DB 연결 성공");
     try {
       await Todo.createCollection();
     } catch (err) {
